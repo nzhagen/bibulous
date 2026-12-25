@@ -15,7 +15,7 @@ manual = [<au>|<ed>|<organization>|<institution>|], \textit{<title>}[, vol.~<vol
         [, <edition.ordinal()>~ed.|, ver.~<version>][, <ed>] (<organization>, <year>)[, Chap.~<chapter>]...
         [, pp.~<startpage>--<endpage>|, p.~<startpage>].[ <note>]
 mastersthesis = <au>, \enquote{<title>,} M.S. dissertation ([<school>|<institution>|], <year>).[ <note>]
-misc = [<au>, ][\enquote{<title>}] ([<organization>, <year>|<institution>, <year>|<year>|)[ <note>][ (url: \url{<url>})]
+misc = [<au>, ][\enquote{<title>}] ([<organization>, |<institution>, |]<year>)[ <note>][ (url: \url{<url>})]
 note = <note>
 patent = <au>, \enquote{<title>,} <nationality> patent <number> (<year>).[ <note>]
 phdthesis = <au>, \enquote{<title>,} Ph.D. dissertation ([<school>|<institution>|], <year>).[ <note>]
