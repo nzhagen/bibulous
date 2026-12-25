@@ -1927,19 +1927,19 @@ class Bibdata(object):
         for var in variables:
             if ('[' in var):
                 msg = 'An invalid "[" character appears inside the template variable "' + var + '"'
-                bib_warning('Warning 028a: ' + msg, self.disable)
+                bib_warning(f'Warning 028a: {msg} in: "{templatestr}"', self.disable)
                 okay = False
             if (']' in var):
                 msg = 'An invalid "]" character appears inside the template variable "' + var + '"'
-                bib_warning('Warning 028b: ' + msg, self.disable)
+                bib_warning(f'Warning 028b: {msg} in: "{templatestr}"', self.disable)
                 okay = False
             if ('|' in var):
                 msg = 'An invalid "|" character appears inside the template variable "' + var + '"'
-                bib_warning('Warning 028c: ' + msg, self.disable)
+                bib_warning(f'Warning 028c: {msg} in: "{templatestr}"', self.disable)
                 okay = False
             if ('<' in var[1:-1]):
                 msg = 'An invalid "<" character appears inside the template variable "' + var + '"'
-                bib_warning('Warning 028d: ' + msg, self.disable)
+                bib_warning(f'Warning 028d: {msg} in: "{templatestr}"', self.disable)
                 okay = False
 
         return(okay)
@@ -5001,13 +5001,13 @@ if (__name__ == '__main__'):
         arg_bstfile = './test/test1.bst'
         files = [arg_bibfile, arg_auxfile, arg_bstfile]
 
-    main_bibdata = Bibdata(files, uselocale=uselocale, debug=False)
+    main_bibdata = Bibdata(files, uselocale=uselocale, debug=debug)
 
     ## Check if the bibliography database and style template files exist. If they don't, then the user didn't specify
     ## them, and it's probably true that there is no bibliography requested. That is, Bibulous was called without any
     ## need.
     if main_bibdata.filedict and main_bibdata.citedict:
-        main_bibdata.write_bblfile()
+        main_bibdata.write_bblfile(debug=debug)
         print('Writing to BBL file = ' + main_bibdata.filedict['bbl'])
         #os.system('kwrite ' + main_bibdata.filedict['bbl'])
         print('DONE')
